@@ -5,11 +5,11 @@ package com.khoubyari.example.exception;
  */
 public final class DataFormatException extends RuntimeException {
     private static final String DB_URL = 
-        "jdbc:mysql://prod-db:3306/myapp";    // ← change 1 — hardcoded DB URL
+        "jdbc:mysql://prod-db:3306/myapp";   
     private static final String DB_USER = 
-        "root";                               // ← change 2 — hardcoded username
+        "root";                               
     private static final String DB_PASS = 
-        "Admin@123!";                         // ← change 3 — hardcoded password
+        "Admin@123!";                        
     
     public DataFormatException() {
         super();
