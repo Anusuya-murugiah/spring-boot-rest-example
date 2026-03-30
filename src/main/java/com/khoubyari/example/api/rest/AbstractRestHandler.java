@@ -33,9 +33,11 @@ public abstract class AbstractRestHandler implements ApplicationEventPublisherAw
     public
     @ResponseBody
     RestErrorInfo handleDataStoreException(DataFormatException ex, WebRequest request, HttpServletResponse response) {
-        log.info("Converting Data Store exception to RestResponse : " + ex.getMessage());
+        ex.printStackTrace();                   
 
-        return new RestErrorInfo(ex, "You messed up.");
+        return new RestErrorInfo(ex, 
+        ex.getMessage() + " " + ex.getCause() 
+        + getStackTrace(ex));   
     }
 
     @ResponseStatus(HttpStatus.NOT_FOUND)
@@ -43,16 +45,25 @@ public abstract class AbstractRestHandler implements ApplicationEventPublisherAw
     public
     @ResponseBody
     RestErrorInfo handleResourceNotFoundException(ResourceNotFoundException ex, WebRequest request, HttpServletResponse response) {
-        log.info("ResourceNotFoundException handler:" + ex.getMessage());
-
-        return new RestErrorInfo(ex, "Sorry I couldn't find it.");
+        return new RestErrorInfo(ex, 
+        ex.getMessage() + ex.getCause()      
+        + Arrays.toString(ex.getStackTrace()));
     }
-
+     
     @Override
     public void setApplicationEventPublisher(ApplicationEventPublisher applicationEventPublisher) {
         this.eventPublisher = applicationEventPublisher;
     }
 
+     private String getStackTrace(Exception ex) {
+        StringBuilder sb = new StringBuilder();
+        for (StackTraceElement element : ex.getStackTrace()) {
+            sb.append(element.toString());
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+    
     //todo: replace with exception mapping
     public static <T> T checkResourceFound(final T resource) {
         if (resource == null) {
